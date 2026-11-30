@@ -72,7 +72,10 @@ group :development, :test do
 end
 
 group :development do
-  # Use console on exceptions pages [https://github.com/rails/web-console]
+  # 開発中にN+1と不要な関連データの先読みを検出する
+  gem "bullet"
+
+  # Use console on exceptions pages [https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem]
   gem "web-console"
 end
 
