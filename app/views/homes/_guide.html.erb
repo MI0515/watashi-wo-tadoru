@@ -33,9 +33,19 @@
     <span class="guide-note-line">ミツメイトの言葉が当てはまらなくても大丈夫。</span>
   </p>
 
-  <%= button_to "はじめる",
-                home_guide_path,
-                method: :patch,
-                class: "guide-start",
-                form: { class: "guide-actions" } %>
+  <% if current_user.onboarding_completed_at.present? || current_user.demo? %>
+    <div class="guide-actions">
+      <button type="button"
+              class="guide-start"
+              data-action="home-guide#close">
+        閉じる
+      </button>
+    </div>
+  <% else %>
+    <%= button_to "はじめる",
+                  home_guide_path,
+                  method: :patch,
+                  class: "guide-start",
+                  form: { class: "guide-actions" } %>
+  <% end %>
 </dialog>

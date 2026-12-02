@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
 
   # Deviseの処理時に、追加の入力項目を許可する
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :restrict_demo_account_updates
 
   protected
 
@@ -26,5 +27,24 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [ :terms_accepted ])
+  end
+
+  private
+
+  def restrict_demo_account_updates
+    return if request.get? || request.head?
+    return unless current_user&.demo?
+
+    # 新しい更新機能が増えても、見本アカウントには自動で許可しない
+    allowed_actions = [
+      [ "settings", "update" ],
+      [ "settings/companions", "update" ],
+      [ "devise/sessions", "destroy" ]
+    ]
+    return if allowed_actions.include?([ controller_path, action_name ])
+
+    redirect_to home_path,
+                alert: "見本アカウントではこの操作はできません。振り返りを始めるには、ログアウトして新規登録してください。",
+                status: :see_other
   end
 end

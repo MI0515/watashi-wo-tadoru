@@ -3,7 +3,7 @@
 <div id="watashi-dialogue-response-states" data-screen="home">
   <%= render "shared/signed_in_header" %>
 
-  <% if current_user.onboarding_completed_at.nil? %>
+  <% if current_user.onboarding_completed_at.nil? || params[:guide] == "1" %>
     <%= render "guide" %>
   <% end %>
 
@@ -38,11 +38,24 @@
       </p>
 
       <div class="home-actions">
-        <p>少し立ち止まって、自分の気持ちを辿ってみる？</p>
-        <div class="actions">
-          <%= link_to "振り返りを始める", new_reflection_path, class: "primary" %>
-          <%= link_to "記録を見る", records_path, class: "secondary" %>
-        </div>
+        <% if current_user.demo? %>
+          <p>見本アカウントへようこそ。</p>
+          <p>見本の記録を読んだり、自分の16タイプやミツメイトの変更を試したりできます。</p>
+          <p>設定は、このアカウントを使う方みんなで共有されます。</p>
+          <p>見本の記録やアカウントを保護するため、対話・記録の保存や削除・呼ばれ方・メールアドレス・パスワードの変更は制限しています。</p>
+          <p>ご自身のアカウントでは、これらの機能も利用できます。メニューからログアウトして新規登録してください。</p>
+
+          <div class="actions">
+            <%= link_to "記録を見る", records_path, class: "primary" %>
+            <%= link_to "設定を試す", settings_path, class: "secondary" %>
+          </div>
+        <% else %>
+          <p>少し立ち止まって、自分の気持ちを辿ってみる？</p>
+          <div class="actions">
+            <%= link_to "振り返りを始める", new_reflection_path, class: "primary" %>
+            <%= link_to "記録を見る", records_path, class: "secondary" %>
+          </div>
+        <% end %>
       </div>
     </section>
   </div>

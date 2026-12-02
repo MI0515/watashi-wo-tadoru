@@ -5,6 +5,9 @@ ENV['RAILS_ENV'] ||= 'test'
 # ローカルの停止設定に左右されないようにし、停止時の挙動は各テストで切り替える
 ENV["AI_ENABLED"] = "true"
 
+# 開発用の見本アカウントIDをテストへ持ち込まず、対象のテスト内で指定する
+ENV.delete("DEMO_USER_ID")
+
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
 abort("The Rails environment is running in production mode!") if Rails.env.production?
