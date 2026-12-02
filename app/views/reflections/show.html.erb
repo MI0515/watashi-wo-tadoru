@@ -1,9 +1,13 @@
 <% content_for :title, "振り返り | わたしを辿る" %>
 
+<% content_for :head do %>
+  <meta name="turbo-refresh-scroll" content="preserve">
+<% end %>
+
 <div id="watashi-dialogue-response-states"
      data-screen="chat"
      data-controller="ai-submission"
-     data-action="turbo:before-cache@document->ai-submission#reset">
+     data-action="turbo:before-cache@document->ai-submission#reset turbo:before-render@document->ai-submission#beforeRender">
   <%= render "shared/signed_in_header" %>
 
   <div class="stage">
@@ -15,7 +19,10 @@
     <section class="panel chat-panel" aria-labelledby="reflection-title">
       <h1 id="reflection-title">振り返り中</h1>
 
-      <div class="thread" aria-live="polite">
+      <div id="reflection-thread-<%= @reflection.id %>"
+           class="thread"
+           aria-live="polite"
+           data-ai-submission-target="thread">
         <div class="message user">
           <div class="message-body">
             <span class="sr-only">あなた</span>
