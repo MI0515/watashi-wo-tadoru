@@ -700,3 +700,14 @@
 #watashi-buddy-selection-v2 .visual[data-group="sp"] img {
   transform: translateX(-5%);
 }
+
+/* 足元をそろえたまま、男女の身長差を表現する */
+#watashi-buddy-selection-v2 .visual[data-group="nt"][data-appearance="female"] img {
+  transform: scale(.93);
+  transform-origin: center bottom;
+}
+
+#watashi-buddy-selection-v2 .visual[data-group="nt"][data-appearance="animal"] img {
+  transform: scale(.90);
+  transform-origin: center bottom;
+}
