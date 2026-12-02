@@ -6,6 +6,7 @@
 
     <nav class="account-menu-items" aria-label="アカウントメニュー">
       <%= link_to "ホーム", home_path %>
+      <%= link_to "使い方", home_path(guide: "1") %>
       <%= link_to "設定", settings_path %>
       <%= button_to "ログアウト",
                     destroy_user_session_path,

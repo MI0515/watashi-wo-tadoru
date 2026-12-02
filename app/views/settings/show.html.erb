@@ -12,7 +12,12 @@
     <section class="panel settings-panel" aria-labelledby="settings-title">
       <h1 id="settings-title">設定</h1>
       <p class="intro muted">
-        呼ばれ方と、自分の16タイプを変更できます。
+        <% if current_user.demo? %>
+          見本アカウントでは、自分の16タイプとミツメイトの変更を試せます。設定は利用する方みんなで共有されます。
+          ご自身のアカウントでは、ニックネームや呼び方、メールアドレス、パスワードも変更できます。
+        <% else %>
+          呼ばれ方と、自分の16タイプを変更できます。
+        <% end %>
       </p>
 
       <div class="settings-columns">
@@ -20,16 +25,18 @@
                       url: settings_path,
                       method: :patch,
                       class: "settings-block",
-                      data: { controller: "nickname-preview" } do |f| %>
+                      data: { controller: current_user.demo? ? nil : "nickname-preview" } do |f| %>
           <h2>あなたについて</h2>
 
           <%= render "devise/shared/error_messages",
                      resource: @user,
                      heading: "入力内容を確認してください。" %>
 
-          <div class="settings-name-fields">
-            <%= render "shared/nickname_fields", f: f %>
-          </div>
+          <% unless current_user.demo? %>
+            <div class="settings-name-fields">
+              <%= render "shared/nickname_fields", f: f %>
+            </div>
+          <% end %>
 
           <div class="field">
             <%= f.label :personality_type_id, "自分の16タイプ" %>
@@ -73,17 +80,19 @@
             </div>
           </section>
 
-          <section class="settings-block" aria-labelledby="account-settings-title">
-            <h2 id="account-settings-title">アカウント</h2>
-            <div class="actions">
-              <%= link_to "メールアドレスを変更",
-                          edit_settings_email_path,
-                          class: "secondary" %>
-              <%= link_to "パスワードを変更",
-                          edit_settings_password_path,
-                          class: "secondary" %>
-            </div>
-          </section>
+          <% unless current_user.demo? %>
+            <section class="settings-block" aria-labelledby="account-settings-title">
+              <h2 id="account-settings-title">アカウント</h2>
+              <div class="actions">
+                <%= link_to "メールアドレスを変更",
+                            edit_settings_email_path,
+                            class: "secondary" %>
+                <%= link_to "パスワードを変更",
+                            edit_settings_password_path,
+                            class: "secondary" %>
+              </div>
+            </section>
+          <% end %>
         </div>
       </div>
 

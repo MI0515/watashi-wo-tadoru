@@ -41,4 +41,9 @@ class User < ApplicationRecord
   validates :companion,
             presence: true,
             on: :companion_setup
+
+  # 環境ごとに指定したアカウントだけを見本用として扱う
+  def demo?
+    ENV["DEMO_USER_ID"].present? && id.to_s == ENV["DEMO_USER_ID"]
+  end
 end

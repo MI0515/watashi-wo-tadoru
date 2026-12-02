@@ -72,4 +72,24 @@ RSpec.describe "初回ホーム案内", type: :request do
     expect(response).to redirect_to(edit_onboarding_companion_path)
     expect(user.reload.onboarding_completed_at).to be_nil
   end
+  it "完了後もメニューから案内を見返せて、完了日時は変更しない" do
+    user.update!(onboarding_completed_at: 1.day.ago)
+    completed_at = user.reload.onboarding_completed_at
+
+    get home_path
+
+    expect(response.parsed_body.at_css(
+      'a[href="' + home_path(guide: "1") + '"]'
+    )).to be_present
+    expect(response.parsed_body.at_css("dialog.guide-card")).to be_nil
+
+    get home_path, params: { guide: "1" }
+
+    expect(response).to have_http_status(:ok)
+    doc = response.parsed_body
+    expect(doc.at_css("dialog.guide-card")).to be_present
+    expect(doc.at_css('button[data-action="home-guide#close"]')).to be_present
+    expect(doc.at_css('form[action="' + home_guide_path + '"]')).to be_nil
+    expect(user.reload.onboarding_completed_at).to eq(completed_at)
+  end
 end

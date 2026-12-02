@@ -33,6 +33,10 @@ class SettingsController < ApplicationController
   end
 
   def settings_params
-    params.require(:user).permit(:nickname, :honorific, :personality_type_id)
+    if current_user.demo?
+      params.require(:user).permit(:personality_type_id)
+    else
+      params.require(:user).permit(:nickname, :honorific, :personality_type_id)
+    end
   end
 end
