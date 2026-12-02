@@ -74,7 +74,8 @@
                         } %>
 
                   <span class="visual"
-                        data-group="<%= companion.personality_type.group_code.downcase %>">
+                        data-group="<%= companion.personality_type.group_code.downcase %>"
+                        data-appearance="<%= companion.appearance_type %>">
                     <%= image_tag companion.full_image_path, alt: "" %>
                   </span>
 
