@@ -1,4 +1,6 @@
 class PagesController < ApplicationController
+  before_action :set_return_path, only: [ :terms, :privacy ]
+
   def home
   end
 
@@ -6,5 +8,12 @@ class PagesController < ApplicationController
   end
 
   def privacy
+  end
+
+  private
+
+  def set_return_path
+    # 外部サイトを戻り先にせず、参照元がない場合はTOPへ戻す
+    @return_path = url_from(request.referer) || root_path
   end
 end
