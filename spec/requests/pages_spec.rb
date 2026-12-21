@@ -23,6 +23,22 @@ RSpec.describe "公開ミツメイト紹介", type: :request do
     expect(response.parsed_body.at_css("#wtc-signup")["href"]).to eq(new_user_registration_path)
   end
 
+  it "人物と動物に対応するタイプの独り言を渡し、未登録タイプでは吹き出しを出さない" do
+    { "ESTP" => "SP", "INTP" => "NT", "ESFJ" => "SJ", "INFP" => "NF" }.each do |code, group|
+      type = create(:personality_type, code: code, group_code: group)
+      create(:monologue, personality_type: type, content: "#{code}の独り言")
+    end
+
+    get root_path
+
+    slides = response.parsed_body.css(".wtc-character-slide").index_by { |slide| slide["data-label"] }
+    { "ESTP・女の子" => "ESTP", "INTP・動物" => "INTP", "SJ・動物" => "ESFJ", "NF・動物" => "INFP" }.each do |label, code|
+      expect(JSON.parse(slides.fetch(label)["data-monologue-contents-value"])).to eq([ "#{code}の独り言" ])
+      expect(slides.fetch(label).at_css(".wtc-monologue").text).to include("#{code}の独り言")
+    end
+    expect(slides.fetch("ENTJ・男の子").at_css(".wtc-monologue")).to be_nil
+  end
+
   it "未ログインで36画像を4グループに分けて紹介し、登録へ進める" do
     expect { get companions_path }.not_to change(User, :count)
 
@@ -32,6 +48,9 @@ RSpec.describe "公開ミツメイト紹介", type: :request do
     expect(groups.map { |group| group.css("figure").size }).to eq([ 9, 9, 9, 9 ])
     expect(response.parsed_body.css(".wtc-gallery-image").map { |image| image["src"] }.uniq.size).to eq(36)
     expect(response.body).to include("今後追加予定のものも含まれます")
+    expect(response.parsed_body.css(".wtc-gallery-enlarge").size).to eq(36)
+    istj_male = response.parsed_body.at_css('button[aria-label="ISTJ・男の子を拡大"]')
+    expect(istj_male["data-caption"]).to eq("ISTJ・男の子")
     expect(response.parsed_body.at_css(".wtc-gallery-actions .wtc-button")["href"])
       .to eq(new_user_registration_path)
   end

@@ -3,7 +3,7 @@
 <div id="wt-compact" class="wtc-gallery-page">
   <%= render "shared/header" %>
 
-  <section class="wtc-gallery" aria-labelledby="gallery-title" data-controller="showcase">
+  <section class="wtc-gallery" aria-labelledby="gallery-title" data-controller="showcase image-preview">
     <h1 id="gallery-title">あなたと辿る、ミツメイト。</h1>
     <p class="wtc-gallery-lead">16タイプを入口に、振り返りに寄り添うバディたちをご紹介します。</p>
     <p class="wtc-gallery-note">紹介しているキャラクターには、今後追加予定のものも含まれます。<br>現在選べるミツメイトは、登録後の選択画面で確認できます。</p>
@@ -21,19 +21,30 @@
         <div class="wtc-group-characters">
           <% companions.each do |companion| %>
             <figure class="wtc-gallery-character">
-              <%= image_tag companion.image_path, alt: companion.label,
-                    class: "wtc-gallery-image wtc-character--#{companion.appearance}",
-                    width: 780, height: 1050, loading: "lazy", decoding: "async" %>
+              <button type="button" class="wtc-gallery-enlarge" aria-label="<%= companion.label %>を拡大"
+                      data-action="image-preview#open"
+                      data-caption="<%= companion.label %>">
+                <span class="wtc-scaled-portrait" style="<%= companion.gallery_style %>">
+                  <%= image_tag companion.image_path, alt: companion.label,
+                        class: "wtc-gallery-image", loading: "lazy", decoding: "async" %>
+                </span>
+              </button>
               <figcaption><%= companion.label %></figcaption>
             </figure>
           <% end %>
         </div>
-        <p class="wtc-group-animal-note">動物の姿はグループ内で共通です。</p>
       </section>
     <% end %>
 
+    <dialog class="wtc-image-dialog" data-image-preview-target="dialog" aria-labelledby="companion-preview-caption"
+            data-action="click->image-preview#dismiss close->image-preview#restoreFocus">
+      <button type="button" class="wtc-preview-close" data-action="image-preview#close" autofocus>閉じる</button>
+      <img class="wtc-preview-image" data-image-preview-target="image" alt="">
+      <p id="companion-preview-caption" data-image-preview-target="caption"></p>
+    </dialog>
+
     <div class="wtc-gallery-actions">
-      <%= link_to "ランディングページへ戻る", root_path, class: "wtc-text-link" %>
+      <%= link_to "TOPページに戻る", root_path, class: "wtc-text-link" %>
       <%= link_to "はじめる", new_user_registration_path, class: "wtc-button" %>
     </div>
   </section>

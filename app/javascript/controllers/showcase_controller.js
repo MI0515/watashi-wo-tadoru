@@ -25,6 +25,8 @@ export default class extends Controller {
       slide.hidden = !active
       slide.inert = !active
     })
-    this.statusTarget.textContent = this.slideTargets[this.index].dataset.label
+    const activeSlide = this.slideTargets[this.index]
+    this.statusTarget.textContent = activeSlide.dataset.label
+    this.dispatch("activate", { target: activeSlide, bubbles: false })
   }
 }

@@ -19,10 +19,19 @@
 
     <div class="wtc-portrait" aria-label="ミツメイトの紹介">
       <% @featured_companions.each_with_index do |companion, index| %>
-        <figure class="wtc-character-slide" data-showcase-target="slide" data-label="<%= companion.label %>" <%= "hidden" unless index.zero? %>>
+        <% monologues = @showcase_monologues.fetch(companion.personality_code, []) %>
+        <figure class="wtc-character-slide" data-showcase-target="slide" data-label="<%= companion.label %>"
+                data-controller="monologue" data-monologue-contents-value="<%= monologues.to_json %>"
+                data-action="showcase:activate->monologue#change" <%= "hidden" unless index.zero? %>>
           <%= image_tag companion.image_path, alt: companion.label,
                 class: "wtc-character wtc-character--#{companion.appearance}",
                 width: 780, height: 1050, loading: index.zero? ? "eager" : "lazy", decoding: "async" %>
+          <% if monologues.any? %>
+            <button type="button" class="wtc-monologue" aria-label="独り言を切り替える" data-action="monologue#change">
+              <span data-monologue-target="quote" aria-live="polite"><%= monologues.sample %></span>
+              <span class="wtc-monologue-hint">タップで別の独り言</span>
+            </button>
+          <% end %>
         </figure>
       <% end %>
       <div class="wtc-carousel-controls" data-showcase-target="controls" hidden>
