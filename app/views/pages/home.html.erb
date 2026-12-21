@@ -1,56 +1,58 @@
 <% content_for :title, "わたしを辿る" %>
 
-<%# 承認済み01ランディングページの構成・クラス名を維持する %>
 <div id="wt-compact" aria-label="わたしを辿る">
-  <div class="wtc-shell">
-    <%= render "shared/header" %>
+  <%= render "shared/header" %>
 
-    <section class="wtc-hero">
-      <%# 高画質画像を使用。背景としての配置調整はデザイン適用時に行う %>
-      <%= image_tag "main-visual.png",
-            alt: "雪原に光の道が続く、静かな冬の風景",
-            class: "wtc-sky w-full h-auto" %>
+  <section class="wtc-hero" aria-labelledby="landing-title">
+    <div class="wtc-hero-copy">
+      <h1 id="landing-title"><span class="wtc-phrase">まだ言葉にならない気持ちを、</span><span class="wtc-phrase">ミツメイトと辿る。</span></h1>
+      <p class="wtc-lead">短い対話から、自分の気持ちを見つける。</p>
+      <%= link_to "はじめる", new_user_registration_path, id: "wtc-signup", class: "wtc-button" %>
+    </div>
+  </section>
 
-      <div class="wtc-hero-card">
-        <span class="wtc-kicker">16タイプから始める、やさしい自己理解</span>
-        <h1><span class="wtc-phrase">まだ言葉にならない</span><span class="wtc-phrase">気持ちを、</span><br><span class="wtc-phrase">ミツメイトと辿る。</span></h1>
-        <p class="wtc-lead">16タイプを入口に、用意された問いかけと短い対話から、自分の感じ方や大切にしていたことを見つけていく自己理解アプリです。</p>
+  <section class="wtc-companion" aria-labelledby="companion-intro-title" data-controller="showcase">
+    <div class="wtc-intro">
+      <h2 id="companion-intro-title">あなたと辿る、<br>ミツメイト。</h2>
+      <p>あなたの言葉に耳を傾ける、<br>振り返りのバディです。</p>
+    </div>
 
-        <div class="wtc-actions">
-          <%= link_to "無料ではじめる →", new_user_registration_path, id: "wtc-signup", class: "wtc-button" %>
-          <%= link_to "ログイン", new_user_session_path, id: "wtc-login", class: "wtc-link" %>
-        </div>
-
-        <p class="wtc-note">長い日記は不要 ・ 短い言葉から振り返れます</p>
+    <div class="wtc-portrait" aria-label="ミツメイトの紹介">
+      <% @featured_companions.each_with_index do |companion, index| %>
+        <figure class="wtc-character-slide" data-showcase-target="slide" data-label="<%= companion.label %>" <%= "hidden" unless index.zero? %>>
+          <%= image_tag companion.image_path, alt: companion.label,
+                class: "wtc-character wtc-character--#{companion.appearance}",
+                width: 780, height: 1050, loading: index.zero? ? "eager" : "lazy", decoding: "async" %>
+        </figure>
+      <% end %>
+      <div class="wtc-carousel-controls" data-showcase-target="controls" hidden>
+        <button type="button" class="wtc-arrow wtc-arrow--previous" aria-label="前のミツメイト" data-action="showcase#previous"><span aria-hidden="true">◀</span></button>
+        <button type="button" class="wtc-arrow wtc-arrow--next" aria-label="次のミツメイト" data-action="showcase#next"><span aria-hidden="true">▶</span></button>
       </div>
-    </section>
-  </div>
+      <p class="wtc-character-label" data-showcase-target="status" aria-live="polite" aria-atomic="true"><%= @featured_companions.first.label %></p>
+    </div>
 
-  <section class="wtc-value-section">
-    <div class="wtc-shell">
-      <span class="wtc-section-label">ミツメイトとの振り返り</span>
-      <h2><span class="wtc-phrase">何を話せばいいか</span><span class="wtc-phrase">分からない日も、</span><br><span class="wtc-phrase">小さく始められます。</span></h2>
+    <%= link_to "すべてのミツメイトを見る →", companions_path, class: "wtc-all-companions" %>
+  </section>
 
-      <div class="wtc-values">
-        <article class="wtc-value">
-          <span class="wtc-number">01</span>
-          <h3>最初の手がかりをもらう</h3>
-          <p>ミツメイトの言葉や用意された問いかけから、考えるテーマを見つけます。</p>
-        </article>
-
-        <article class="wtc-value">
-          <span class="wtc-number">02</span>
-          <h3>短い言葉から振り返る</h3>
-          <%# 確定仕様に合わせ、感情選択が任意であることを明記する %>
-          <p>感情は選んでも選ばなくても大丈夫。出来事を一言だけ伝えて、短い対話を始めます。</p>
-        </article>
-
-        <article class="wtc-value">
-          <span class="wtc-number">03</span>
-          <h3>気づきを自分の言葉にする</h3>
-          <p>対話で見えてきた気持ちや大切にしていたことをまとめて残します。</p>
-        </article>
-      </div>
+  <section class="wtc-value-section" aria-labelledby="reflection-steps-title">
+    <h2 id="reflection-steps-title">ミツメイトとの振り返り</h2>
+    <div class="wtc-values">
+      <article class="wtc-value">
+        <span class="wtc-step-icon" aria-hidden="true">◇</span>
+        <h3>01　手がかりをもらう</h3>
+        <p>いくつかの問いかけから、今の気持ちの手がかりを見つけます。</p>
+      </article>
+      <article class="wtc-value">
+        <span class="wtc-step-icon" aria-hidden="true">◌</span>
+        <h3>02　短い言葉から振り返る</h3>
+        <p>思いつくままの短い言葉で、できごとや気持ちをやさしく振り返ります。</p>
+      </article>
+      <article class="wtc-value">
+        <span class="wtc-step-icon" aria-hidden="true">♧</span>
+        <h3>03　気づきを残す</h3>
+        <p>対話の中で見えた気づきを、あなたのペースで残します。</p>
+      </article>
     </div>
   </section>
 

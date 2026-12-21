@@ -11,6 +11,32 @@ RSpec.describe "TOPページ", type: :request do
   end
 end
 
+RSpec.describe "公開ミツメイト紹介", type: :request do
+  it "TOPに指定の9体と紹介ページへのリンクを表示する" do
+    get root_path
+
+    labels = response.parsed_body.css(".wtc-character-slide").map { |slide| slide["data-label"] }
+    expect(labels).to eq([ "ESTP・女の子", "ENTJ・男の子", "INTP・動物", "ISTP・女の子",
+                          "ISTJ・男の子", "SJ・動物", "ENTP・女の子", "ESFP・男の子", "NF・動物" ])
+    expect(response.parsed_body.at_css(".wtc-all-companions")["href"]).to eq(companions_path)
+    expect(response.body).not_to include("01 / 09")
+    expect(response.parsed_body.at_css("#wtc-signup")["href"]).to eq(new_user_registration_path)
+  end
+
+  it "未ログインで36画像を4グループに分けて紹介し、登録へ進める" do
+    expect { get companions_path }.not_to change(User, :count)
+
+    expect(response).to have_http_status(:ok)
+    groups = response.parsed_body.css(".wtc-group")
+    expect(groups.map { |group| group["data-label"] }).to eq(%w[NTグループ SPグループ NFグループ SJグループ])
+    expect(groups.map { |group| group.css("figure").size }).to eq([ 9, 9, 9, 9 ])
+    expect(response.parsed_body.css(".wtc-gallery-image").map { |image| image["src"] }.uniq.size).to eq(36)
+    expect(response.body).to include("今後追加予定のものも含まれます")
+    expect(response.parsed_body.at_css(".wtc-gallery-actions .wtc-button")["href"])
+      .to eq(new_user_registration_path)
+  end
+end
+
 RSpec.describe "規約・ポリシーの戻り先", type: :request do
   [ "/terms", "/privacy" ].each do |path|
     describe "GET #{path}" do

@@ -1,0 +1,42 @@
+<% content_for :title, "ミツメイト紹介 | わたしを辿る" %>
+
+<div id="wt-compact" class="wtc-gallery-page">
+  <%= render "shared/header" %>
+
+  <section class="wtc-gallery" aria-labelledby="gallery-title" data-controller="showcase">
+    <h1 id="gallery-title">あなたと辿る、ミツメイト。</h1>
+    <p class="wtc-gallery-lead">16タイプを入口に、振り返りに寄り添うバディたちをご紹介します。</p>
+    <p class="wtc-gallery-note">紹介しているキャラクターには、今後追加予定のものも含まれます。<br>現在選べるミツメイトは、登録後の選択画面で確認できます。</p>
+
+    <div class="wtc-group-controls" data-showcase-target="controls" hidden>
+      <button type="button" class="wtc-arrow" aria-label="前のグループ" data-action="showcase#previous"><span aria-hidden="true">◀</span></button>
+      <p data-showcase-target="status" aria-live="polite" aria-atomic="true">NTグループ</p>
+      <button type="button" class="wtc-arrow" aria-label="次のグループ" data-action="showcase#next"><span aria-hidden="true">▶</span></button>
+    </div>
+
+    <% @companion_groups.each_with_index do |(group, companions), index| %>
+      <section class="wtc-group" aria-labelledby="group-<%= group.downcase %>" data-showcase-target="slide" data-label="<%= group %>グループ" <%= "hidden" unless index.zero? %>>
+        <h2 id="group-<%= group.downcase %>"><%= group %>グループ</h2>
+        <p class="wtc-group-types"><%= CompanionShowcase::GROUP_TYPES.fetch(group).join(" / ") %></p>
+        <div class="wtc-group-characters">
+          <% companions.each do |companion| %>
+            <figure class="wtc-gallery-character">
+              <%= image_tag companion.image_path, alt: companion.label,
+                    class: "wtc-gallery-image wtc-character--#{companion.appearance}",
+                    width: 780, height: 1050, loading: "lazy", decoding: "async" %>
+              <figcaption><%= companion.label %></figcaption>
+            </figure>
+          <% end %>
+        </div>
+        <p class="wtc-group-animal-note">動物の姿はグループ内で共通です。</p>
+      </section>
+    <% end %>
+
+    <div class="wtc-gallery-actions">
+      <%= link_to "ランディングページへ戻る", root_path, class: "wtc-text-link" %>
+      <%= link_to "はじめる", new_user_registration_path, class: "wtc-button" %>
+    </div>
+  </section>
+
+  <%= render "shared/footer" %>
+</div>

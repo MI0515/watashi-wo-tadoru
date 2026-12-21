@@ -17,7 +17,7 @@ RSpec.describe "ログイン・ログアウト", type: :request do
     navigation = response.parsed_body.at_css(".wtc-nav").text
 
     expect(navigation).to include("ログアウト")
-    expect(navigation).not_to include("はじめてみる")
+    expect(navigation).not_to include("はじめる")
   end
 
   it "パスワードが違う場合はログインできず、日本語で案内する" do
@@ -33,7 +33,7 @@ RSpec.describe "ログイン・ログアウト", type: :request do
     get root_path
     navigation = response.parsed_body.at_css(".wtc-nav").text
 
-    expect(navigation).to include("ログイン", "はじめてみる")
+    expect(navigation).to include("ログイン", "はじめる")
     expect(navigation).not_to include("ログアウト")
   end
 
@@ -54,7 +54,7 @@ RSpec.describe "ログイン・ログアウト", type: :request do
     follow_redirect!
     navigation = response.parsed_body.at_css(".wtc-nav").text
 
-    expect(navigation).to include("ログイン", "はじめてみる")
+    expect(navigation).to include("ログイン", "はじめる")
     expect(navigation).not_to include("ログアウト")
   end
 end

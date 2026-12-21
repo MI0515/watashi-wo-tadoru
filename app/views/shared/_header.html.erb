@@ -13,8 +13,8 @@
     <% else %>
       <%= link_to "ログイン",
             new_user_session_path,
-            class: "wtc-link" %>
-      <%= link_to "はじめてみる",
+            id: "wtc-login", class: "wtc-link" %>
+      <%= link_to "はじめる",
             new_user_registration_path,
             class: "wtc-button" %>
     <% end %>
