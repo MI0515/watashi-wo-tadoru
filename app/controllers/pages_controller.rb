@@ -3,6 +3,9 @@ class PagesController < ApplicationController
 
   def home
     @featured_companions = CompanionShowcase.featured
+    @showcase_monologues = PersonalityType.where(code: @featured_companions.map(&:personality_code))
+                                         .includes(:monologues).index_by(&:code)
+                                         .transform_values { |type| type.monologues.map(&:content) }
   end
 
   def companions

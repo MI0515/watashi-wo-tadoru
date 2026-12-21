@@ -1,0 +1,290 @@
+{
+  "enfj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 32,
+    "top": 5,
+    "right": 659,
+    "bottom": 1038
+  },
+  "enfj-male-full": {
+    "width": 601,
+    "height": 1050,
+    "left": 31,
+    "top": 14,
+    "right": 577,
+    "bottom": 1027
+  },
+  "enfp-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 107,
+    "top": 1,
+    "right": 595,
+    "bottom": 1048
+  },
+  "enfp-male-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 96,
+    "top": 1,
+    "right": 605,
+    "bottom": 1049
+  },
+  "entj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 9,
+    "top": 2,
+    "right": 694,
+    "bottom": 1045
+  },
+  "entj-male-full": {
+    "width": 840,
+    "height": 1050,
+    "left": 75,
+    "top": 25,
+    "right": 748,
+    "bottom": 1030
+  },
+  "entp-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 75,
+    "top": 2,
+    "right": 630,
+    "bottom": 1049
+  },
+  "entp-male-full": {
+    "width": 787,
+    "height": 1050,
+    "left": 213,
+    "top": 4,
+    "right": 609,
+    "bottom": 1047
+  },
+  "esfj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 124,
+    "top": 10,
+    "right": 618,
+    "bottom": 1048
+  },
+  "esfj-male-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 121,
+    "top": 6,
+    "right": 617,
+    "bottom": 1039
+  },
+  "esfp-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 136,
+    "top": 5,
+    "right": 563,
+    "bottom": 1045
+  },
+  "esfp-male-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 125,
+    "top": 8,
+    "right": 610,
+    "bottom": 1028
+  },
+  "estj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 122,
+    "top": 2,
+    "right": 512,
+    "bottom": 1049
+  },
+  "estj-male-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 177,
+    "top": 6,
+    "right": 518,
+    "bottom": 1043
+  },
+  "estp-female-full": {
+    "width": 787,
+    "height": 1050,
+    "left": 97,
+    "top": 6,
+    "right": 602,
+    "bottom": 1046
+  },
+  "estp-male-full": {
+    "width": 840,
+    "height": 1050,
+    "left": 185,
+    "top": 22,
+    "right": 672,
+    "bottom": 1010
+  },
+  "infj-female-full": {
+    "width": 788,
+    "height": 1050,
+    "left": 73,
+    "top": 1,
+    "right": 693,
+    "bottom": 1043
+  },
+  "infj-male-full": {
+    "width": 787,
+    "height": 1050,
+    "left": 124,
+    "top": 0,
+    "right": 633,
+    "bottom": 1050
+  },
+  "infp-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 38,
+    "top": 13,
+    "right": 653,
+    "bottom": 1050
+  },
+  "infp-male-full": {
+    "width": 629,
+    "height": 1050,
+    "left": 61,
+    "top": 8,
+    "right": 561,
+    "bottom": 1049
+  },
+  "intj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 158,
+    "top": 4,
+    "right": 657,
+    "bottom": 1048
+  },
+  "intj-male-full": {
+    "width": 840,
+    "height": 1050,
+    "left": 133,
+    "top": 3,
+    "right": 607,
+    "bottom": 1037
+  },
+  "intp-female-full": {
+    "width": 629,
+    "height": 1050,
+    "left": 65,
+    "top": 0,
+    "right": 550,
+    "bottom": 1049
+  },
+  "intp-male-full": {
+    "width": 630,
+    "height": 1050,
+    "left": 48,
+    "top": 2,
+    "right": 562,
+    "bottom": 1050
+  },
+  "isfj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 115,
+    "top": 0,
+    "right": 585,
+    "bottom": 1047
+  },
+  "isfj-male-full": {
+    "width": 629,
+    "height": 1050,
+    "left": 69,
+    "top": 3,
+    "right": 544,
+    "bottom": 1045
+  },
+  "isfp-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 98,
+    "top": 2,
+    "right": 626,
+    "bottom": 1048
+  },
+  "isfp-male-full": {
+    "width": 793,
+    "height": 1050,
+    "left": 193,
+    "top": 0,
+    "right": 713,
+    "bottom": 1050
+  },
+  "istj-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 136,
+    "top": 9,
+    "right": 499,
+    "bottom": 1042
+  },
+  "istj-male-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 82,
+    "top": 1,
+    "right": 631,
+    "bottom": 1038
+  },
+  "istp-female-full": {
+    "width": 700,
+    "height": 1050,
+    "left": 136,
+    "top": 3,
+    "right": 592,
+    "bottom": 1048
+  },
+  "istp-male-full": {
+    "width": 787,
+    "height": 1050,
+    "left": 186,
+    "top": 0,
+    "right": 600,
+    "bottom": 1050
+  },
+  "nf-animal": {
+    "width": 840,
+    "height": 1050,
+    "left": 41,
+    "top": 20,
+    "right": 835,
+    "bottom": 1015
+  },
+  "nt-animal": {
+    "width": 945,
+    "height": 1050,
+    "left": 24,
+    "top": 0,
+    "right": 904,
+    "bottom": 1048
+  },
+  "sj-animal": {
+    "width": 1050,
+    "height": 1050,
+    "left": 183,
+    "top": 3,
+    "right": 1032,
+    "bottom": 1049
+  },
+  "sp-animal": {
+    "width": 1050,
+    "height": 840,
+    "left": 106,
+    "top": 0,
+    "right": 1046,
+    "bottom": 837
+  }
+}
