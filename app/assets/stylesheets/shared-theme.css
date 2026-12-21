@@ -28,12 +28,12 @@
   --wt-chrome-line: rgba(255, 255, 255, .24);
   --wt-glass-shadow: 0 15px 45px rgba(40, 31, 40, .20);
   --wt-glass-filter: blur(5px);
-  --wt-logo-font: "Watashi Mincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --wt-logo-font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 html { color-scheme: light; }
 body { margin: 0; background: #eceaf0; }
 #capture { width: 1024px; max-width: 100%; margin: 0 auto; }
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states) {
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states) {
   --wt-ink: var(--wt-text) !important;
   --wt-copy: var(--wt-sub) !important;
   --wt-blue: var(--wt-navy) !important;
@@ -44,13 +44,13 @@ body { margin: 0; background: #eceaf0; }
   color: var(--wt-text) !important;
   font-family: "Watashi Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif !important;
 }
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(button, input, select, textarea, .wtc-button, .wtc-link):not(.brand) {
   font-family: "Watashi Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif !important;
 }
 
 /* ヘッダーとフッターの下まで背景を敷き、帯の向こうに画像を透かす。 */
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(.header, .wtc-header) {
   width: 100% !important;
   min-height: 58px !important;
@@ -65,17 +65,18 @@ body { margin: 0; background: #eceaf0; }
   -webkit-backdrop-filter: blur(10px) !important;
   color: #fff !important;
 }
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(.brand, .wtc-brand) {
   color: #fff !important;
   font-family: var(--wt-logo-font) !important;
   font-size: 24px !important;
-  font-weight: 400 !important;
-  letter-spacing: .08em !important;
+  font-weight: 500 !important;
+  letter-spacing: .14em !important;
+  transform: skewX(-7deg);
   text-shadow: 0 1px 5px rgba(30, 22, 35, .50) !important;
   text-decoration: none !important;
 }
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(.foot, .footer, .wtc-footer) {
   position: relative !important;
   z-index: 1;
@@ -94,7 +95,7 @@ body { margin: 0; background: #eceaf0; }
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
 }
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(.foot, .footer, .wtc-footer) :is(a, button) {
   color: #fff !important;
   text-decoration: underline !important;
@@ -104,7 +105,7 @@ body { margin: 0; background: #eceaf0; }
 #watashi-dialogue-response-states .foot span { margin: 0; }
 
 /* 外側は旧案の中性白64％＋5pxぼかし。彩度・暖色の補正は加えない。 */
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(.wtc-hero-card, .wtc-value, .card, .selection-panel, .panel) {
   background: var(--wt-glass) !important;
   border: 1px solid var(--wt-glass-line) !important;
@@ -168,118 +169,6 @@ body { margin: 0; background: #eceaf0; }
   background: rgba(255, 255, 255, .50) !important;
 }
 #watashi-dialogue-response-states .record-item:hover { background: #fff !important; }
-
-/* LP：原画を16:9でまるごと表示。下の情報は画像に重ねず、ぼかした同画像の上へ。 */
-#wt-compact {
-  position: relative;
-  isolation: isolate;
-  background: #12162A !important;
-}
-#wt-compact::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: var(--wt-main-visual) center / cover no-repeat;
-  filter: blur(26px);
-  transform: scale(1.25);
-}
-#wt-compact::after {
-  content: "";
-  position: absolute;
-  inset: 42% 0 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(47, 53, 88, .60) 25%, rgba(29, 34, 56, .87));
-}
-#wt-compact > .wtc-shell { width: 100% !important; }
-#wt-compact .wtc-header {
-  position: absolute !important;
-  inset: 0 0 auto !important;
-  z-index: 3 !important;
-}
-#wt-compact .wtc-header .wtc-nav { gap: 8px; }
-#wt-compact .wtc-header .wtc-button {
-  min-height: 36px;
-  padding: 0 16px;
-  border-width: 1px;
-  box-shadow: none !important;
-  background: rgba(255, 255, 255, .12) !important;
-  border-color: rgba(255, 255, 255, .56) !important;
-  font-weight: 500;
-}
-#wt-compact .wtc-header .wtc-button:hover { background: rgba(255, 255, 255, .22) !important; }
-#wt-compact .wtc-mark { display: none !important; }
-#wt-compact .wtc-hero { padding: 0 0 36px !important; background: transparent !important; }
-#wt-compact .wtc-sky {
-  aspect-ratio: 16 / 9;
-  height: auto !important;
-  width: 100%;
-  border-radius: 0 !important;
-  background-image: var(--wt-main-visual) !important;
-  background-size: 100% 100% !important;
-  background-position: center !important;
-  box-shadow: none !important;
-  /* 画像本体の93％は鮮明なまま。下端7％だけ、背後のぼかし画像へ接続。 */
-  -webkit-mask-image: linear-gradient(to bottom, #000 93%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 93%, transparent 100%);
-}
-#wt-compact .wtc-hero-card {
-  width: min(680px, calc(100% - 48px)) !important;
-  margin: 8px auto 0 !important;
-  padding: 30px 34px !important;
-  border-radius: 24px;
-}
-#wt-compact h1 { margin-top: 12px; font-size: 26px; line-height: 1.5; color: var(--wt-text) !important; font-weight: 700; }
-#wt-compact .wtc-kicker { color: var(--wt-sub) !important; }
-#wt-compact .wtc-lead { font-size: 13px; line-height: 1.9; margin-top: 12px; color: var(--wt-sub) !important; }
-#wt-compact .wtc-note { font-size: 12px; color: var(--wt-sub) !important; }
-#wt-compact .wtc-actions { margin-top: 18px; flex-direction: column; gap: 6px; }
-#wt-compact .wtc-actions .wtc-button { width: 100%; min-height: 48px; }
-#wt-compact .wtc-hero-card .wtc-link { color: var(--wt-text) !important; min-height: 32px; font-size: 13px; }
-#wt-compact .wtc-button {
-  background: var(--wt-primary) !important;
-  color: #fff !important;
-  border: 1px solid rgba(255, 255, 255, .15) !important;
-  box-shadow: 0 6px 18px rgba(47, 54, 82, .40) !important;
-  font-weight: 700;
-}
-#wt-compact .wtc-button:hover,
-#wt-compact .wtc-button:focus-visible { background: linear-gradient(135deg, #252C46, #3E486B) !important; }
-#wt-compact .wtc-value-section {
-  background: transparent !important;
-  padding: 12px 24px 44px !important;
-  border: 0 !important;
-}
-#wt-compact .wtc-value-section > .wtc-shell { width: 100%; }
-#wt-compact .wtc-value-section h2 {
-  color: #fff !important;
-  font-size: 24px;
-  line-height: 1.5;
-  font-weight: 700;
-  text-shadow: 0 1px 6px rgba(22, 20, 37, .65) !important;
-}
-#wt-compact .wtc-section-label { color: #DFE2F4 !important; text-shadow: 0 1px 4px rgba(22,20,37,.65); }
-#wt-compact .wtc-values { grid-template-columns: 1fr; max-width: 820px; margin: 24px auto 0; gap: 12px; }
-#wt-compact .wtc-value {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 8px;
-  align-items: baseline;
-  min-height: 0;
-  padding: 18px 22px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .13) !important;
-  border-color: rgba(255, 255, 255, .24) !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-}
-#wt-compact .wtc-number { color: var(--wt-accent) !important; font-size: 13px; }
-#wt-compact .wtc-value h3 { color: #fff !important; font-size: 15px; font-weight: 700; margin: 0; }
-#wt-compact .wtc-value p { grid-column: 1 / -1; color: #ECEEFA !important; font-size: 13.5px; margin-top: 6px; }
-#wt-compact .wtc-value:not(:last-child)::after { display: none; }
 
 /* 初期設定まではA案の雪原。ログイン後は既存の冬の読書室。 */
 :is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2) {
@@ -375,26 +264,19 @@ body { margin: 0; background: #eceaf0; }
 }
 #watashi-dialogue-response-states .chat-feedback[data-state="waiting"] { border-left-color: var(--wt-navy) !important; }
 
-:is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+:is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
 :is(button, a, input, select, textarea):focus-visible {
   outline: 3px solid var(--wt-navy) !important;
   outline-offset: 3px;
 }
 @media (max-width: 700px) {
-  :is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+  :is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
   :is(.header, .wtc-header) { padding: 10px 14px !important; gap: 10px; }
-  :is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+  :is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
   :is(.brand, .wtc-brand) { font-size: 20px !important; }
-  :is(#wt-compact, #watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
+  :is(#watashi-wo-tadoru-signup, #watashi-buddy-selection-v2, #watashi-dialogue-response-states)
   :is(.foot, .footer, .wtc-footer) { gap: 12px; font-size: 11px !important; padding: 12px !important; }
-  #wt-compact .wtc-hero-card { width: calc(100% - 28px) !important; padding: 24px 20px !important; margin-top: 16px !important; }
-  #wt-compact h1 { font-size: 22px; }
-  #wt-compact .wtc-value-section { padding: 12px 14px 28px !important; }
-  #wt-compact .wtc-value-section h2 { font-size: 21px; }
-  #wt-compact .wtc-values { grid-template-columns: 1fr; }
-  #wt-compact .wtc-header .wtc-button { padding: 0 12px; font-size: 12px; }
 }
 
 /* 内側の透ける選択カードも控えめなぼかしへ統一。白い情報欄は不透明を維持。 */
 #watashi-buddy-selection-v2 .buddy {backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;}
-#wt-compact .wtc-value {backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;}

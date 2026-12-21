@@ -2,6 +2,11 @@ class PagesController < ApplicationController
   before_action :set_return_path, only: [ :terms, :privacy ]
 
   def home
+    @featured_companions = CompanionShowcase.featured
+  end
+
+  def companions
+    @companion_groups = CompanionShowcase.groups
   end
 
   def terms
