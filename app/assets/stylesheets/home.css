@@ -14,24 +14,25 @@
 
 #watashi-dialogue-response-states[data-screen="home"] .stage {
   display: grid;
-  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
   align-items: center;
   flex: 1;
-  gap: 12px;
+  gap: 30px;
   width: 100%;
   max-width: 1280px;
   min-height: 550px;
   margin-inline: auto;
-  padding: 20px 22px 18px 0;
+  padding: 32px 5% 38px;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .character {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  align-self: end;
+  gap: 16px;
   min-width: 0;
-  padding-top: 30px;
+  padding-bottom: 10px;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .monologue-button {
@@ -49,7 +50,7 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 482px;
+  max-height: 355px;
   filter: drop-shadow(0 12px 20px rgba(43, 32, 50, .22));
 }
 
@@ -69,7 +70,7 @@
 
 #watashi-dialogue-response-states[data-screen="home"] .home-panel {
   min-width: 0;
-  padding: 28px;
+  padding: 34px;
   border-radius: 22px;
   overflow-wrap: anywhere;
 }
@@ -82,22 +83,25 @@
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .hello {
-  margin: 0 0 20px;
-  font-size: 18px;
+  margin: 0 0 17px;
+  font-size: 27px;
   line-height: 1.65;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .quote {
-  max-width: 100%;
+  max-width: min(310px, 100%);
   overflow-wrap: anywhere;
   position: relative;
   margin: 0;
-  padding: 22px;
-  border-radius: 17px;
-  background: #fff;
+  padding: 16px 19px;
+  border: 1px solid #ffffffbd;
+  border-radius: 19px;
+  background: rgb(255 255 255 / 78%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 4px 15px rgba(40, 30, 40, .06);
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.9;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .quote::before {
@@ -107,20 +111,18 @@
   left: 50%;
   transform: translateX(-50%);
   border: 10px solid transparent;
-  border-top-color: #fff;
+  border-top-color: rgb(255 255 255 / 78%);
   border-bottom: 0;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .home-actions {
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(47, 54, 82, .18);
+  margin-top: 0;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .home-actions p {
-  margin: 0 0 12px;
-  font-size: 18px;
-  line-height: 1.65;
+  margin: 0 0 25px;
+  font-size: 14px;
+  line-height: 2;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .actions {
@@ -136,50 +138,54 @@
   justify-content: center;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid transparent;
-  border-radius: 11px;
   font-size: 14px;
   text-decoration: none;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .actions .primary {
   width: 100%;
-  min-height: 50px;
-  font-size: 16px;
+  min-height: 44px;
+  font-size: 14px;
 }
 
 #watashi-dialogue-response-states[data-screen="home"] .actions button:disabled {
   opacity: .65;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 620px) {
   #watashi-dialogue-response-states[data-screen="home"] {
-    --wt-scene-height: max(440px, 56.28vw);
-    background-size: auto var(--wt-scene-height) !important;
+    background-position: center;
   }
 
   #watashi-dialogue-response-states[data-screen="home"] .stage {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     min-height: 0;
-    padding: 12px;
+    gap: 20px;
+    padding: 28px 20px;
   }
 
   #watashi-dialogue-response-states[data-screen="home"] .character {
-    padding-top: 0;
+    order: 2;
+    width: 100%;
+    padding-bottom: 0;
   }
 
   #watashi-dialogue-response-states[data-screen="home"] .sd-mate {
-    max-height: 220px;
+    max-height: 275px;
   }
 
   #watashi-dialogue-response-states[data-screen="home"] .home-panel {
-    padding: 20px;
+    padding: 24px;
+  }
+
+  #watashi-dialogue-response-states[data-screen="home"] .hello {
+    font-size: 24px;
   }
 
   #watashi-dialogue-response-states[data-screen="home"] .quote {
-    padding: 16px;
-    font-size: 16px;
+    padding: 12px 17px;
+    font-size: 12px;
   }
 }
 

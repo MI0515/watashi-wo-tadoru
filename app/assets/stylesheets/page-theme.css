@@ -1,0 +1,153 @@
+.wt-page-theme {
+  --wt-text: #26304d;
+  --wt-sub: #58617b;
+  --wt-primary: rgb(36 65 126 / 70%);
+  --wt-glass-inner: rgb(255 255 255 / 60%);
+  --wt-glass-line: #c1c2e4;
+  --wt-panel: rgb(249 248 254 / 78%);
+  --wt-chrome: linear-gradient(180deg, rgb(36 43 72 / 55%), rgb(47 54 82 / 30%));
+  --wt-footer: rgb(36 43 72 / 40%);
+  --wt-chrome-text: #fff;
+  --wt-chrome-border: #ffffff38;
+  --wt-chrome-shadow: 0 1px 5px #1e162359;
+  color: var(--wt-text);
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-weight: 500;
+  background-size: cover;
+  background-position: center;
+}
+
+.wt-page-theme--light {
+  --wt-chrome: rgb(255 255 255 / 94%);
+  --wt-footer: #f0eff8ed;
+  --wt-chrome-text: #26304d;
+  --wt-chrome-border: #dad8eb;
+  --wt-chrome-shadow: none;
+}
+
+.wt-page-theme :is(button, input, select, textarea) { font-family: inherit; }
+.wt-page-theme :is(h1, h2, h3, .hello) {
+  font-weight: 500;
+  letter-spacing: .04em;
+  transform: skewX(-7deg);
+  transform-origin: left bottom;
+}
+.wt-page-theme .wtc-header {
+  width: 100%;
+  min-height: 74px;
+  padding: 18px 4.5%;
+  background: var(--wt-chrome);
+  border-bottom: 1px solid var(--wt-chrome-border);
+  color: var(--wt-chrome-text);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.wt-page-theme .brand {
+  color: inherit;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  transform: skewX(-7deg);
+  text-shadow: var(--wt-chrome-shadow);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wt-page-theme .wtc-header :is(.back-link, .wtc-link, .logout) {
+  color: inherit;
+  min-height: 36px;
+  font-size: 12px;
+  text-decoration: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.wt-page-theme .wtc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  min-height: 54px;
+  padding: 14px 20px;
+  background: var(--wt-footer);
+  border-top: 1px solid var(--wt-chrome-border);
+  color: var(--wt-chrome-text);
+  font-size: 11px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.wt-page-theme .wtc-footer a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.wt-page-theme :is(.card, .home-panel, .selection-panel) {
+  border: 1px solid #ffffffe6;
+  border-radius: 22px;
+  background: var(--wt-panel);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 15px 40px #28304c26;
+}
+.wt-page-theme :is(.primary, .submit, .guide-start) {
+  border: 1px solid #ffffff88;
+  border-radius: 9px;
+  background: var(--wt-primary);
+  color: #fff;
+  box-shadow: 0 3px 12px #20396515;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wt-page-theme :is(.primary, .submit, .guide-start):hover { background: rgb(36 65 126 / 82%); }
+.wt-page-theme .secondary {
+  border: 1px solid #b7b9d2;
+  border-radius: 9px;
+  background: #ffffffa8;
+  color: #3c4969;
+  font-weight: 500;
+  box-shadow: none;
+}
+.wt-page-theme .secondary:hover { background: #ffffffed; }
+.wt-page-theme :is(button, a, input, select, textarea):focus-visible { outline: 3px solid #7284b4; outline-offset: 3px; }
+.wt-page-theme #error_explanation { margin: 0 0 24px; padding: 16px; border: 1px solid #eda4b8; border-radius: 10px; background: #fceef2; color: #cf4469; }
+.wt-page-theme #error_explanation h2 { margin: 0 0 8px; font-size: 14px; line-height: 1.7; transform: none; }
+.wt-page-theme #error_explanation ul { margin: 0; padding-left: 1.5em; list-style: disc; font-size: 13px; line-height: 1.8; }
+.wt-page-theme .guide-card { background: #fff; }
+.wt-page-theme .guide-number { background: #2f3652; color: #ecd29b; }
+.wt-page-theme .guide-step { background: #f5f4fa; }
+.wt-page-theme .guide-note { background: #f0eff8; }
+.wt-page-theme .guide-start { min-height: 44px; }
+
+#watashi-wo-tadoru-signup.wt-page-theme { background: #8b8fa9 var(--wt-main-visual) center / cover no-repeat; }
+#watashi-wo-tadoru-signup.wt-page-theme .page { display: flex; flex-direction: column; min-height: 100svh; }
+#watashi-wo-tadoru-signup.wt-page-theme .main { display: grid; place-items: center; flex: 1; padding: 28px 20px; }
+#watashi-wo-tadoru-signup.wt-page-theme .card {
+  width: min(100%, 410px);
+  min-width: 0;
+  padding: 28px 34px;
+  background: linear-gradient(rgb(255 255 255 / 78%), rgb(248 247 253 / 78%)), url("landing/snow-cloud-panel.jpg") center / cover;
+}
+#watashi-wo-tadoru-signup.wt-page-theme .eyebrow { margin: 0 0 8px; color: var(--wt-sub); font-size: 11px; letter-spacing: .12em; text-align: center; }
+#watashi-wo-tadoru-signup.wt-page-theme h1 { margin: 0; font-size: 26px; line-height: 1.55; text-align: center; }
+#watashi-wo-tadoru-signup.wt-page-theme h1 .wtc-phrase { display: inline-block; white-space: nowrap; }
+#watashi-wo-tadoru-signup.wt-page-theme .lead { margin: 10px 0 24px; font-size: 12px; line-height: 1.9; text-align: center; }
+#watashi-wo-tadoru-signup.wt-page-theme .lead .wtc-phrase { display: block; }
+#watashi-wo-tadoru-signup.wt-page-theme .field { display: grid; gap: 7px; margin: 0 0 16px; }
+#watashi-wo-tadoru-signup.wt-page-theme .field label { font-size: 12px; }
+#watashi-wo-tadoru-signup.wt-page-theme :is(input[type="email"], input[type="password"], input[type="text"]) { width: 100%; min-width: 0; height: 44px; padding: 9px 12px; border: 1px solid #c6c8dd; border-radius: 8px; background: #ffffffef; color: var(--wt-text); font: inherit; font-size: 14px; }
+#watashi-wo-tadoru-signup.wt-page-theme input::placeholder { color: #858a9f; font-size: 12px; }
+#watashi-wo-tadoru-signup.wt-page-theme .hint { margin: 0; color: #606a83; font-size: 10px; line-height: 1.6; }
+#watashi-wo-tadoru-signup.wt-page-theme .agreement { display: flex; align-items: flex-start; gap: 7px; margin: 4px 0 17px; font-size: 10px; line-height: 1.9; }
+#watashi-wo-tadoru-signup.wt-page-theme .agreement input { flex-shrink: 0; margin-top: 4px; accent-color: #596d9c; }
+#watashi-wo-tadoru-signup.wt-page-theme :is(.agreement a, .login-link a, .forgot-link a) { color: #3f4c71; text-decoration: underline; text-underline-offset: 4px; }
+#watashi-wo-tadoru-signup.wt-page-theme .submit { width: 100%; min-height: 44px; padding: 10px 16px; font-size: 14px; }
+#watashi-wo-tadoru-signup.wt-page-theme .login-link { margin: 18px 0 0; font-size: 11px; line-height: 1.9; text-align: center; }
+#watashi-wo-tadoru-signup.wt-page-theme .forgot-link { margin: -2px 0 18px; font-size: 11px; text-align: right; }
+
+@media (max-width: 620px) {
+  .wt-page-theme .wtc-header { min-height: 66px; padding: 15px 20px; gap: 10px; }
+  .wt-page-theme .brand { font-size: 19px; }
+  .wt-page-theme .wtc-header .back-link { font-size: 10px; }
+  .wt-page-theme .wtc-footer { gap: 9px 16px; font-size: 10px; }
+  #watashi-wo-tadoru-signup.wt-page-theme .main { padding: 34px 18px; }
+  #watashi-wo-tadoru-signup.wt-page-theme .card { padding: 26px 24px; }
+  #watashi-wo-tadoru-signup.wt-page-theme h1 { font-size: 24px; }
+  #watashi-wo-tadoru-signup.wt-page-theme :is(input[type="email"], input[type="password"], input[type="text"]) { font-size: 16px; }
+}
