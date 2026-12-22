@@ -5,7 +5,7 @@
    end %>
 <% selected_companion = @user.companion if @user.companion&.personality_type_id == @selected_type_id %>
 
-<div id="watashi-buddy-selection-v2">
+<div id="watashi-buddy-selection-v2" class="<%= "wt-page-theme wt-page-theme--light" if local_assigns[:page_theme] %>">
   <div class="page">
     <header class="header wtc-header">
       <%= link_to "わたしを辿る", root_path, class: "brand" %>

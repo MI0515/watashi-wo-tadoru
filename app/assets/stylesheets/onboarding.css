@@ -1,0 +1,56 @@
+#watashi-wo-tadoru-signup.wt-page-theme .preview-box {
+  margin: 3px 0 17px;
+  padding: 15px 16px;
+  border: 1px solid #d5d3e8;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 60%);
+  text-align: center;
+}
+#watashi-wo-tadoru-signup.wt-page-theme .preview-name { color: var(--wt-text); }
+#watashi-wo-tadoru-signup.wt-page-theme[data-screen="personality-type"] .card { width: min(1080px, 100%); padding: 28px; }
+#watashi-wo-tadoru-signup.wt-page-theme[data-screen="personality-type"] .lead { margin-bottom: 14px; }
+#watashi-wo-tadoru-signup.wt-page-theme[data-screen="personality-type"] .lead .wtc-phrase { display: inline; }
+#watashi-wo-tadoru-signup.wt-page-theme .type-help { color: #3f4c71; }
+#watashi-wo-tadoru-signup.wt-page-theme .type-group { background: rgb(255 255 255 / 45%); }
+#watashi-wo-tadoru-signup.wt-page-theme .type-option { border-color: #c6c8dd; background: #ffffffa8; color: var(--wt-text); font-weight: 500; }
+#watashi-wo-tadoru-signup.wt-page-theme .type-option.selected { background: rgb(36 65 126 / 78%); border-color: #7284b4; color: #fff; }
+#watashi-wo-tadoru-signup.wt-page-theme .type-option.selected::after { color: #fff; }
+#watashi-wo-tadoru-signup.wt-page-theme .type-option:focus-within { outline-color: #7284b4; }
+#watashi-wo-tadoru-signup.wt-page-theme .back-step { color: #3f4c71; }
+
+#watashi-buddy-selection-v2.wt-page-theme { background: #8b8fa9 var(--wt-main-visual) center / cover no-repeat; }
+#watashi-buddy-selection-v2.wt-page-theme .page { min-height: 100svh; }
+#watashi-buddy-selection-v2.wt-page-theme .main { padding: 28px 4.5%; }
+#watashi-buddy-selection-v2.wt-page-theme .selection-panel { max-width: 1280px; padding: 24px; border-radius: 22px; }
+#watashi-buddy-selection-v2.wt-page-theme .title-block { margin: 0 0 20px; padding: 0 0 16px; background: transparent; border-color: #d5d3e8; }
+#watashi-buddy-selection-v2.wt-page-theme h1 { font-size: 26px; }
+#watashi-buddy-selection-v2.wt-page-theme .eyebrow { margin-bottom: 8px; color: var(--wt-sub); font-size: 11px; }
+#watashi-buddy-selection-v2.wt-page-theme .lead { margin-top: 10px; color: var(--wt-sub); font-size: 12px; line-height: 1.9; }
+#watashi-buddy-selection-v2.wt-page-theme .type-picker select { min-height: 44px; border-color: #c6c8dd; background: #ffffffef; }
+#watashi-buddy-selection-v2.wt-page-theme .buddy { background: #ffffff99; box-shadow: 0 4px 14px #28304c14; }
+#watashi-buddy-selection-v2.wt-page-theme .buddy.selected { border-color: #7284b4; box-shadow: 0 0 0 3px #7284b459, 0 4px 14px #28304c14; }
+#watashi-buddy-selection-v2.wt-page-theme .buddy:focus-within { outline-color: #7284b4; }
+#watashi-buddy-selection-v2.wt-page-theme .visual { background: linear-gradient(#ffffff4d, #e8e5f057); }
+#watashi-buddy-selection-v2.wt-page-theme .visual img { filter: drop-shadow(0 8px 12px #2b203a38); }
+#watashi-buddy-selection-v2.wt-page-theme .choice-label { color: var(--wt-text); font-size: 14px; }
+#watashi-buddy-selection-v2.wt-page-theme .check { background: #596d9c; color: #fff; }
+#watashi-buddy-selection-v2.wt-page-theme .sample { border-color: #9d94d7; color: var(--wt-text); }
+#watashi-buddy-selection-v2.wt-page-theme .back { color: #3f4c71; text-decoration: underline; text-underline-offset: 4px; }
+#watashi-buddy-selection-v2.wt-page-theme .primary { min-height: 44px; padding: 10px 22px; border-radius: 9px; font-weight: 500; font-size: 14px; }
+#watashi-buddy-selection-v2.wt-page-theme .companion-errors h2 { color: inherit; transform: none; }
+
+@media (max-width: 760px) {
+  #watashi-wo-tadoru-signup.wt-page-theme[data-screen="personality-type"] .card { padding: 26px 18px; }
+  #watashi-buddy-selection-v2.wt-page-theme .main { padding: 28px 18px; }
+  #watashi-buddy-selection-v2.wt-page-theme .selection-panel { padding: 24px 18px; }
+  #watashi-buddy-selection-v2.wt-page-theme .title-block { margin: 0 0 20px; padding: 0 0 16px; }
+  #watashi-buddy-selection-v2.wt-page-theme h1 { font-size: 24px; }
+  #watashi-buddy-selection-v2.wt-page-theme .type-picker select { font-size: 16px; }
+}
+
+#watashi-wo-tadoru-signup.wt-page-theme .group-name { font-weight: 500; }
+#watashi-wo-tadoru-signup.wt-page-theme .actions .submit { width: auto; }
+#watashi-buddy-selection-v2.wt-page-theme .logout { color: var(--wt-chrome-text); }
+@media (max-width: 760px) {
+  #watashi-wo-tadoru-signup.wt-page-theme .actions .submit { width: 100%; }
+}
