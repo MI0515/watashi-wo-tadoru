@@ -11,7 +11,7 @@
   --wt-chrome-border: #ffffff38;
   --wt-chrome-shadow: 0 1px 5px #1e162359;
   color: var(--wt-text);
-  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-family: var(--wt-page-font, "Zen Kaku Gothic New"), "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   font-weight: 500;
   background-size: cover;
   background-position: center;
@@ -25,11 +25,41 @@
   --wt-chrome-shadow: none;
 }
 
+.wt-page-theme--signed-in {
+  --wt-page-font: "Watashi Gothic";
+  --wt-accent: #d9d6e8;
+  --wt-heading-weight: inherit;
+  --wt-heading-transform: none;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+  background: #66585a url("home-winter-v2.webp") center / cover no-repeat;
+  font-weight: 400;
+}
+.wt-page-theme--signed-in :is(.summary-fields, .detail-content, .settings-block, .record-item, .composer) {
+  border: 1px solid #e1dfef;
+  border-radius: 15px;
+  background: #fffffff5;
+}
+:is(#watashi-dialogue-response-states, #watashi-buddy-selection-v2).wt-page-theme--signed-in :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="hidden"]), select, textarea) {
+  border-color: #c6c8dd;
+  background-color: #ffffffef;
+  color: var(--wt-text);
+}
+.wt-page-theme--signed-in h1 .wtc-phrase { display: inline-block; white-space: nowrap; }
+.wt-page-theme--signed-in .muted { color: var(--wt-sub); }
+.wt-page-theme--signed-in .delete-dialog { background: #fff; }
+.wt-page-theme--signed-in .feeling-tags li { background: #efeff8; border-color: #d9d6e8; color: #52607e; }
+#watashi-buddy-selection-v2.wt-page-theme--signed-in { background-image: url("home-winter-v2.webp"); }
+
 .wt-page-theme :is(button, input, select, textarea) { font-family: inherit; }
 .wt-page-theme :is(h1, h2, h3, .hello) {
-  font-weight: 500;
+  font-weight: var(--wt-heading-weight, 500);
   letter-spacing: .04em;
-  transform: skewX(-7deg);
+  transform: var(--wt-heading-transform, skewX(-7deg));
   transform-origin: left bottom;
 }
 .wt-page-theme .wtc-header {
@@ -43,6 +73,7 @@
   -webkit-backdrop-filter: blur(10px);
 }
 .wt-page-theme .brand {
+  font-family: var(--wt-logo-font);
   color: inherit;
   font-size: 24px;
   font-weight: 500;
@@ -77,7 +108,7 @@
   -webkit-backdrop-filter: blur(10px);
 }
 .wt-page-theme .wtc-footer a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
-.wt-page-theme :is(.card, .home-panel, .selection-panel) {
+.wt-page-theme :is(.card, .panel, .selection-panel) {
   border: 1px solid #ffffffe6;
   border-radius: 22px;
   background: var(--wt-panel);
