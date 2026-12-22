@@ -18,8 +18,8 @@ RSpec.describe "記録のお気に入り", type: :request do
   end
 
   {
-    post: [true, "お気に入りに登録しました。"],
-    delete: [false, "お気に入りを解除しました。"]
+    post: [ true, "お気に入りに登録しました。" ],
+    delete: [ false, "お気に入りを解除しました。" ]
   }.each do |method, (favorite, message)|
     context "#{method.to_s.upcase}による更新" do
       let!(:record) do
