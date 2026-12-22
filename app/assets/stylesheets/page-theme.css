@@ -72,7 +72,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.wt-page-theme .brand {
+.wt-page-theme :is(.brand, .wtc-brand) {
   font-family: var(--wt-logo-font);
   color: inherit;
   font-size: 24px;
@@ -91,6 +91,15 @@
   padding: 0;
   border: 0;
   background: transparent;
+}
+.wt-page-theme .wtc-header .wtc-button {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid #ffffff88;
+  border-radius: 9px;
+  background: var(--wt-primary);
+  color: #fff;
+  font-size: 12px;
 }
 .wt-page-theme .wtc-footer {
   display: flex;
@@ -174,7 +183,7 @@
 
 @media (max-width: 620px) {
   .wt-page-theme .wtc-header { min-height: 66px; padding: 15px 20px; gap: 10px; }
-  .wt-page-theme .brand { font-size: 19px; }
+  .wt-page-theme :is(.brand, .wtc-brand) { font-size: 19px; }
   .wt-page-theme .wtc-header .back-link { font-size: 10px; }
   .wt-page-theme .wtc-footer { gap: 9px 16px; font-size: 10px; }
   #watashi-wo-tadoru-signup.wt-page-theme .main { padding: 34px 18px; }
