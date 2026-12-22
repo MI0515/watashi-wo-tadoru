@@ -22,7 +22,13 @@ Rails.application.routes.draw do
   # ログイン後のホーム
   get "home", to: "homes#show", as: :home
 
-  resources :records, only: [ :index, :show, :destroy ]
+  resources :records, only: [ :index, :show, :destroy ] do
+    get :favorites, on: :collection
+
+    resource :favorite, only: [ :create, :destroy ],
+                        controller: "record_favorites"
+  end
+
   resource :settings, only: [ :show, :update ]
 
   namespace :settings do

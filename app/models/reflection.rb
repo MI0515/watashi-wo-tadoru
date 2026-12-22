@@ -22,6 +22,9 @@ class Reflection < ApplicationRecord
   validates :submission_token, presence: true
   validates :personal_note, length: { maximum: 400 }, allow_blank: true
 
+  # presence: true は false も空欄とみなすため、真偽値は inclusion で検証する
+  validates :favorite, inclusion: { in: [true, false] }
+
   # 初回入力は別に保存しているため、追加の利用者発言だけを数える
   def additional_reply_limit_reached?
     reflection_messages.where(role: :user).count >= MAX_ADDITIONAL_REPLIES

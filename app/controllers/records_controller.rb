@@ -3,10 +3,15 @@ class RecordsController < ApplicationController
   before_action :redirect_to_pending_onboarding
 
   def index
-    @companion = current_user.companion
-    @records = current_user.reflections.completed
-                           .includes(companion: :personality_type)
-                           .order(completed_at: :desc, id: :desc)
+    @favorites_only = false
+    load_records
+  end
+
+  def favorites
+    @favorites_only = true
+    load_records
+
+    render :index
   end
 
   def show
@@ -28,6 +33,15 @@ class RecordsController < ApplicationController
   end
 
   private
+
+  def load_records
+    @companion = current_user.companion
+    @records = current_user.reflections.completed
+    @records = @records.where(favorite: true) if @favorites_only
+
+    @records = @records.includes(companion: :personality_type)
+                       .order(completed_at: :desc, id: :desc)
+  end
 
   def redirect_to_pending_onboarding
     next_path = pending_onboarding_path_for(current_user)
