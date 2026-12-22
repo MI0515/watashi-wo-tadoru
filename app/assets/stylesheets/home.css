@@ -1,16 +1,4 @@
-/* ホームの背景と、ミツメイト・パネルの配置 */
-#watashi-dialogue-response-states[data-screen="home"] {
-  --wt-scene-height: 56.28vw;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-  overflow: clip;
-  background-color: #66585a;
-  background-image: url("home-winter-v2.webp");
-  background-repeat: no-repeat;
-}
+/* ホームのミツメイトとパネルの配置。背景は共通テーマを使用する。 */
 
 #watashi-dialogue-response-states[data-screen="home"] .stage {
   display: grid;
@@ -85,6 +73,7 @@
 #watashi-dialogue-response-states[data-screen="home"] .hello {
   margin: 0 0 17px;
   font-size: 27px;
+  font-weight: 700;
   line-height: 1.65;
 }
 
