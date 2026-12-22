@@ -356,3 +356,180 @@
   opacity: .65;
   cursor: wait;
 }
+
+#watashi-dialogue-response-states .record-card {
+  min-width: 0;
+  border: 1px solid #e1dfef;
+  border-radius: 15px;
+  background: #fffffff5;
+}
+
+#watashi-dialogue-response-states .record-card .record-item {
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  box-shadow: none;
+}
+
+#watashi-dialogue-response-states .record-card:hover {
+  border-color: #b7b9d2;
+}
+
+#watashi-dialogue-response-states .record-favorite {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+#watashi-dialogue-response-states .record-card .record-favorite {
+  padding: 0 12px 12px;
+}
+
+#watashi-dialogue-response-states .record-favorite form {
+  max-width: 100%;
+  margin: 0;
+}
+
+#watashi-dialogue-response-states :is(.records-panel, .detail-panel) .favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #68738b;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .15s ease;
+}
+
+#watashi-dialogue-response-states .favorite-star {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+#watashi-dialogue-response-states .favorite-button[aria-pressed="true"] {
+  color: #967015;
+}
+
+#watashi-dialogue-response-states .favorite-button[aria-pressed="true"] .favorite-star {
+  fill: #f4c84a;
+}
+
+#watashi-dialogue-response-states .favorite-button:hover {
+  background: #f4eddc;
+}
+
+#watashi-dialogue-response-states .favorite-button:active:not(:disabled) {
+  transform: scale(.88);
+}
+
+#watashi-dialogue-response-states .favorite-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#watashi-dialogue-response-states .favorite-button--celebrate .favorite-star {
+  animation: favorite-star-pop .38s ease-out;
+}
+
+@keyframes favorite-star-pop {
+  0% { transform: scale(.7) rotate(-12deg); }
+  55% { transform: scale(1.22) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #watashi-dialogue-response-states .favorite-button {
+    transition: none;
+  }
+
+  #watashi-dialogue-response-states .favorite-button:active:not(:disabled) {
+    transform: none;
+  }
+
+  #watashi-dialogue-response-states .favorite-button--celebrate .favorite-star {
+    animation: none;
+  }
+}
+
+#watashi-dialogue-response-states .record-favorite > .muted {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#watashi-dialogue-response-states .favorite-feedback {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #d6dbea;
+  border-radius: 8px;
+  background: #eff2fa;
+  color: #3c4969;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#watashi-dialogue-response-states .favorite-feedback--error {
+  border-color: #eda4b8;
+  background: #fceef2;
+  color: #a52f50;
+}
+
+/* 成功通知の出し入れでページの高さと背景の縮尺が変わらないようにする */
+#watashi-dialogue-response-states .record-favorite .favorite-feedback[role="status"] {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 2;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 64px));
+  pointer-events: none;
+}
+
+#watashi-dialogue-response-states .record-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 4px;
+  border: 1px solid #d9d6e8;
+  border-radius: 12px;
+  background: #efeff8;
+}
+
+#watashi-dialogue-response-states .record-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #58617b;
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+#watashi-dialogue-response-states .record-tab:hover {
+  background: #ffffff80;
+}
+
+#watashi-dialogue-response-states .record-tab[aria-current="page"] {
+  background: #fff;
+  color: #26304d;
+  font-weight: 700;
+  box-shadow: 0 2px 6px #28304c12;
+}

@@ -12,6 +12,7 @@
                    datetime: @record.completed_at.iso8601,
                    class: "record-date" %>
       <h1 id="record-title"><%= @record.title %></h1>
+      <%= render "records/favorite_button", record: @record %>
 
       <div class="detail-content">
         <h2>最初の入力</h2>

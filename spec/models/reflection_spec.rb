@@ -108,4 +108,39 @@ RSpec.describe Reflection, type: :model do
       end
     }.to raise_error(ActiveRecord::RecordNotUnique)
   end
+
+  describe "お気に入り状態" do
+    it "初期状態はお気に入り未登録になる" do
+      reflection = create(:reflection)
+
+      expect(reflection.reload.favorite).to be false
+    end
+
+    it "お気に入りの登録・解除を保存できる" do
+      reflection = create(:reflection)
+
+      reflection.update!(favorite: true)
+      expect(reflection.reload.favorite).to be true
+
+      reflection.update!(favorite: false)
+      expect(reflection.reload.favorite).to be false
+    end
+
+    it "未設定なら無効になる" do
+      reflection = build(:reflection, favorite: nil)
+
+      expect(reflection).to be_invalid
+      expect(reflection.errors.of_kind?(:favorite, :inclusion)).to be true
+    end
+
+    it "モデルの検証を省略してもDBへ未設定を保存できない" do
+      reflection = create(:reflection)
+
+      expect {
+        described_class.transaction(requires_new: true) do
+          reflection.update_column(:favorite, nil)
+        end
+      }.to raise_error(ActiveRecord::NotNullViolation)
+    end
+  end
 end

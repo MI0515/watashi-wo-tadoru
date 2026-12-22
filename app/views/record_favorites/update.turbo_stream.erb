@@ -1,0 +1,19 @@
+<% if @remove_card %>
+  <%= turbo_stream.remove dom_id(@record, :card) %>
+
+  <% if @favorites_empty %>
+    <%= turbo_stream.remove "record-order" %>
+
+    <%= turbo_stream.replace "favorites-empty-state" do %>
+      <%= render "records/favorites_empty_state" %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@record, :favorite) do %>
+    <%= render "records/favorite_button",
+               record: @record,
+               favorites_only: @favorites_only,
+               success_message: @success_message,
+               error_message: @error_message %>
+  <% end %>
+<% end %>

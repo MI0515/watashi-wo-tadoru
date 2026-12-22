@@ -1,0 +1,45 @@
+<div id="<%= dom_id(record, :favorite) %>"
+     class="record-favorite"
+     data-controller="record-favorite"
+     data-action="submit->record-favorite#rememberFocus turbo:submit-end->record-favorite#finish turbo:before-stream-render@document->record-favorite#beforeStreamRender">
+  <% if current_user.demo? %>
+    <p class="muted">見本アカウントではお気に入りを変更できません。</p>
+  <% else %>
+    <%= button_to record_favorite_path(record),
+          method: record.favorite? ? :delete : :post,
+          params: local_assigns[:favorites_only] ? { favorites_only: "1" } : {},
+          class: [
+            "secondary favorite-button",
+            ("favorite-button--celebrate" if record.favorite? &&
+              local_assigns[:success_message].present?)
+          ].compact.join(" "),
+          title: record.favorite? ? "お気に入りを解除" : "お気に入りに登録",
+          aria: {
+            pressed: record.favorite?.to_s,
+            label: "「#{record.title}」を#{record.favorite? ? "お気に入りから解除" : "お気に入りに登録"}"
+          },
+          data: { record_favorite_target: "button" } do %>
+      <svg class="favorite-star"
+           viewBox="0 0 24 24"
+           aria-hidden="true"
+           focusable="false">
+        <path d="M12 3 14.8 8.7 21.1 9.6 16.5 14.1 17.6 20.4 12 17.4 6.4 20.4 7.5 14.1 2.9 9.6 9.2 8.7Z" />
+      </svg>
+    <% end %>
+  <% end %>
+
+  <p class="favorite-feedback favorite-feedback--error"
+     role="alert"
+     data-record-favorite-target="error"
+     hidden></p>
+
+  <% if local_assigns[:error_message].present? %>
+    <p class="favorite-feedback favorite-feedback--error" role="alert">
+      <%= error_message %>
+    </p>
+  <% elsif local_assigns[:success_message].present? %>
+    <p class="favorite-feedback" role="status">
+      <%= success_message %>
+    </p>
+  <% end %>
+</div>
