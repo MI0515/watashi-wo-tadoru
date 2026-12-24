@@ -1,7 +1,6 @@
 .wt-page-theme {
   --wt-text: #26304d;
   --wt-sub: #58617b;
-  --wt-primary: rgb(36 65 126 / 70%);
   --wt-glass-inner: rgb(255 255 255 / 60%);
   --wt-glass-line: #c1c2e4;
   --wt-panel: rgb(249 248 254 / 78%);
@@ -135,7 +134,10 @@
   font-weight: 500;
   cursor: pointer;
 }
-.wt-page-theme :is(.primary, .submit, .guide-start):hover { background: rgb(36 65 126 / 82%); }
+.wt-page-theme :is(.primary, .submit, .guide-start):hover,
+.wt-page-theme .wtc-header .wtc-button:hover {
+  background: var(--wt-primary-hover);
+}
 .wt-page-theme .secondary {
   border: 1px solid #b7b9d2;
   border-radius: 9px;
