@@ -19,7 +19,8 @@
   --wt-text: #2F3652;
   --wt-sub: #4F5675;
   --wt-accent: #ECD29B;
-  --wt-primary: linear-gradient(135deg, #2F3652, #4B5578);
+  --wt-primary: var(--wt-navy-soft);
+  --wt-primary-hover: linear-gradient(135deg, var(--wt-navy), var(--wt-navy-soft));
   --wt-glass: rgba(247, 248, 247, .64);
   --wt-glass-inner: rgba(255, 255, 255, .50);
   --wt-glass-line: rgba(255, 255, 255, .90);

@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: {
+    registrations: "users/registrations"
+  }
 
   # ログイン後の初期設定
   namespace :onboarding do
@@ -35,6 +37,7 @@ Rails.application.routes.draw do
     resource :email, only: [ :edit, :update ]
     resource :companion, only: [ :edit, :update ]
     resource :password, only: [ :edit, :update ]
+    resource :withdrawal, only: [ :show ]
   end
 
   resources :reflections, only: [ :new, :create, :show ] do

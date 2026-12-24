@@ -13,7 +13,14 @@
 #watashi-wo-tadoru-signup.wt-page-theme .type-help { color: #3f4c71; }
 #watashi-wo-tadoru-signup.wt-page-theme .type-group { background: rgb(255 255 255 / 45%); }
 #watashi-wo-tadoru-signup.wt-page-theme .type-option { border-color: #c6c8dd; background: #ffffffa8; color: var(--wt-text); font-weight: 500; }
-#watashi-wo-tadoru-signup.wt-page-theme .type-option.selected { background: rgb(36 65 126 / 78%); border-color: #7284b4; color: #fff; }
+#watashi-wo-tadoru-signup.wt-page-theme .type-option.selected {
+  background: var(--wt-primary);
+  border-color: #7284b4;
+  color: #fff;
+}
+#watashi-wo-tadoru-signup.wt-page-theme .type-option.selected:hover {
+  background: var(--wt-primary-hover);
+}
 #watashi-wo-tadoru-signup.wt-page-theme .type-option.selected::after { color: #fff; }
 #watashi-wo-tadoru-signup.wt-page-theme .type-option:focus-within { outline-color: #7284b4; }
 #watashi-wo-tadoru-signup.wt-page-theme .back-step { color: #3f4c71; }

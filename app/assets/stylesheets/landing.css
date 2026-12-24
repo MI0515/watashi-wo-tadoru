@@ -20,10 +20,13 @@
   min-height: 44px;
   border: 1px solid #ffffff66;
   border-radius: 8px;
-  background: rgb(36 65 126 / 70%);
+  background: var(--wt-primary);
   color: #fff;
   box-shadow: 0 3px 12px #20396515;
   font-weight: 500;
+}
+#wt-compact .wtc-button:hover {
+  background: var(--wt-primary-hover);
 }
 #wt-compact .wtc-header .wtc-button {
   background: #eeedf8 url("landing/snow-cloud-panel.jpg") 18% 58% / cover;

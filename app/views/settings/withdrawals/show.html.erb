@@ -1,0 +1,78 @@
+<% content_for :title, "退会の確認 | わたしを辿る" %>
+
+<div id="watashi-dialogue-response-states"
+     class="wt-page-theme wt-page-theme--signed-in"
+     data-screen="settings">
+  <%= render "shared/signed_in_header" %>
+
+  <div class="stage <%= "withdrawal-stage--single" unless @companion %>">
+    <% if @companion %>
+      <div class="character">
+        <%= image_tag @companion.full_image_path,
+                      alt: "選択中のミツメイト",
+                      class: "full-mate" %>
+      </div>
+    <% end %>
+
+    <section class="panel settings-panel" aria-labelledby="withdrawal-title">
+      <h1 id="withdrawal-title">退会の確認</h1>
+      <p class="intro muted">
+        削除される内容を確認し、退会する場合は現在のパスワードを入力してください。
+      </p>
+
+      <%= form_with model: @user,
+                    url: user_registration_path,
+                    method: :delete,
+                    class: "settings-block" do |f| %>
+        <%= render "devise/shared/error_messages",
+                   resource: @user,
+                   heading: "退会を完了できませんでした。" %>
+
+        <section class="withdrawal-warning" aria-labelledby="withdrawal-warning-title">
+          <h2 id="withdrawal-warning-title">退会すると削除されるもの</h2>
+          <ul>
+            <li>アカウント情報と初期設定の内容</li>
+            <li>保存済み・途中の振り返り、対話、まとめ、任意メモ</li>
+            <li>選択した感情との紐付け、お気に入りの登録状態</li>
+            <li>このアカウントのAPI利用履歴</li>
+          </ul>
+          <p class="withdrawal-important">
+            退会は取り消せません。削除された記録は復元できません。
+          </p>
+        </section>
+
+        <div class="withdrawal-notes">
+          <p>退会後はログアウトし、このアカウントではログインできなくなります。</p>
+          <p>AIの返答・まとめを生成している間は退会できません。処理終了後に操作してください。</p>
+          <p class="muted">
+            外部サービスのログやバックアップを含むすべての情報が、
+            アプリ内の削除と同時に消去されることを意味するものではありません。
+          </p>
+        </div>
+
+        <div class="field">
+          <%= f.label :current_password, "現在のパスワード" %>
+          <%= f.password_field :current_password,
+                               required: true,
+                               autofocus: true,
+                               autocomplete: "current-password",
+                               aria: { describedby: "withdrawal-password-help" } %>
+          <p id="withdrawal-password-help" class="hint">
+            本人確認のため、ログインに使っているパスワードを入力してください。
+          </p>
+        </div>
+
+        <div class="actions">
+          <%= link_to "キャンセルして設定へ戻る",
+                      settings_path,
+                      class: "secondary" %>
+          <%= f.submit "退会する",
+                       class: "primary withdrawal-danger",
+                       data: { turbo_submits_with: "退会処理中…" } %>
+        </div>
+      <% end %>
+    </section>
+  </div>
+
+  <%= render "shared/footer" %>
+</div>
