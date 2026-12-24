@@ -151,3 +151,62 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+#watashi-dialogue-response-states[data-screen="settings"] .stage.withdrawal-stage--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 820px;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-warning {
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid #eda4b8;
+  border-radius: 12px;
+  background: #fceef2;
+  color: var(--wt-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-warning h2 {
+  margin-bottom: 12px;
+  color: #cf4469;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-warning ul {
+  margin: 0 0 14px;
+  padding-left: 1.5em;
+  list-style: disc;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-important {
+  margin: 0;
+  color: #cf4469;
+  font-weight: 700;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-notes {
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-notes p {
+  margin: 0 0 12px;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-link {
+  border-color: #eda4b8;
+  background: #fceef2;
+  color: #cf4469;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] .withdrawal-danger {
+  border-color: #eda4b8;
+  background: #fceef2;
+  color: #cf4469;
+}
+
+#watashi-dialogue-response-states[data-screen="settings"] :is(.withdrawal-link, .withdrawal-danger):hover {
+  background: #f9dfe8;
+}
