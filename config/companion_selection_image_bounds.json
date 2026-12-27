@@ -1,0 +1,114 @@
+{
+  "companions/entp-female-full.png": {
+    "width": 1024,
+    "height": 1536,
+    "left": 113,
+    "top": 6,
+    "right": 919,
+    "bottom": 1531
+  },
+  "companions/entp-male-full.png": {
+    "width": 1179,
+    "height": 1572,
+    "left": 323,
+    "top": 8,
+    "right": 909,
+    "bottom": 1565
+  },
+  "companions/infp-female-full.png": {
+    "width": 1179,
+    "height": 1767,
+    "left": 68,
+    "top": 25,
+    "right": 1097,
+    "bottom": 1767
+  },
+  "companions/infp-male-full.png": {
+    "width": 971,
+    "height": 1619,
+    "left": 99,
+    "top": 16,
+    "right": 863,
+    "bottom": 1614
+  },
+  "companions/intp-female-full.png": {
+    "width": 971,
+    "height": 1620,
+    "left": 104,
+    "top": 4,
+    "right": 846,
+    "bottom": 1616
+  },
+  "companions/intp-male-full.png": {
+    "width": 1179,
+    "height": 1965,
+    "left": 94,
+    "top": 7,
+    "right": 1048,
+    "bottom": 1961
+  },
+  "companions/istj-female-full.png": {
+    "width": 1024,
+    "height": 1536,
+    "left": 201,
+    "top": 16,
+    "right": 727,
+    "bottom": 1522
+  },
+  "companions/istj-male-full.png": {
+    "width": 1179,
+    "height": 1767,
+    "left": 142,
+    "top": 5,
+    "right": 1058,
+    "bottom": 1744
+  },
+  "companions/istp-female-full.png": {
+    "width": 1179,
+    "height": 1768,
+    "left": 232,
+    "top": 8,
+    "right": 993,
+    "bottom": 1762
+  },
+  "companions/istp-male-full.png": {
+    "width": 1086,
+    "height": 1448,
+    "left": 260,
+    "top": 3,
+    "right": 824,
+    "bottom": 1447
+  },
+  "companions/nf-animal-full.png": {
+    "width": 1122,
+    "height": 1402,
+    "left": 58,
+    "top": 30,
+    "right": 1113,
+    "bottom": 1353
+  },
+  "companions/nt-animal-full.png": {
+    "width": 1190,
+    "height": 1322,
+    "left": 33,
+    "top": 2,
+    "right": 1136,
+    "bottom": 1317
+  },
+  "companions/sj-animal-full.png": {
+    "width": 1254,
+    "height": 1254,
+    "left": 221,
+    "top": 6,
+    "right": 1230,
+    "bottom": 1250
+  },
+  "companions/sp-animal-full.png": {
+    "width": 1402,
+    "height": 1122,
+    "left": 145,
+    "top": 2,
+    "right": 1394,
+    "bottom": 1115
+  }
+}

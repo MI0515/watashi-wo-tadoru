@@ -687,27 +687,38 @@
   }
 }
 
-/* SJ・SPは画像内の余白に合わせて、キャラ本体の位置を調整する */
-#watashi-buddy-selection-v2 .visual[data-group="sj"],
-#watashi-buddy-selection-v2 .visual[data-group="sp"] {
-  align-items: center;
+/* 透明な余白を除いた描画範囲を基準に、足元と身長比をそろえる */
+#watashi-buddy-selection-v2 .visual {
+  --portrait-stage-height: 412px;
+  position: relative;
+  display: block;
+  padding: 0;
 }
 
-#watashi-buddy-selection-v2 .visual[data-group="sj"] img {
-  transform: translateX(-8%);
+#watashi-buddy-selection-v2 .companion-portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--portrait-stage-height) * var(--portrait-height-ratio) * var(--portrait-aspect));
+  max-width: calc(100% - 20px);
+  aspect-ratio: var(--portrait-aspect);
+  transform: translateX(-50%);
+  overflow: hidden;
 }
 
-#watashi-buddy-selection-v2 .visual[data-group="sp"] img {
-  transform: translateX(-5%);
+#watashi-buddy-selection-v2 .visual .companion-portrait img {
+  position: absolute;
+  display: block;
+  width: var(--portrait-source-width);
+  max-width: none;
+  max-height: none;
+  height: auto;
+  left: var(--portrait-source-left);
+  top: var(--portrait-source-top);
 }
 
-/* 足元をそろえたまま、男女の身長差を表現する */
-#watashi-buddy-selection-v2 .visual[data-group="nt"][data-appearance="female"] img {
-  transform: scale(.93);
-  transform-origin: center bottom;
-}
-
-#watashi-buddy-selection-v2 .visual[data-group="nt"][data-appearance="animal"] img {
-  transform: scale(.90);
-  transform-origin: center bottom;
+@media (max-width: 760px) {
+  #watashi-buddy-selection-v2 .visual {
+    --portrait-stage-height: 352px;
+  }
 }
