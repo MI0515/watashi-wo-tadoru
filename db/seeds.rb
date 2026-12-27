@@ -53,20 +53,34 @@ personality_type_groups.each do |group_code, codes|
   end
 end
 
-# INTPには男の子・女の子も追加する
-intp = PersonalityType.find_by!(code: "INTP")
+# 男の子・女の子は、画像がそろっているタイプだけ登録する
+companion_image_dir = Rails.root.join("app/assets/images/companions")
 
-%w[male female].each do |appearance_type|
-  companion = Companion.find_or_initialize_by(
-    personality_type: intp,
-    appearance_type: appearance_type
-  )
+PersonalityType.find_each do |personality_type|
+  image_prefix = personality_type.code.downcase
+  speaking_style = polite_type_codes.include?(personality_type.code) ? "polite" : "casual"
 
-  companion.update!(
-    sd_image_path: "companions/intp-#{appearance_type}-sd.png",
-    full_image_path: "companions/intp-#{appearance_type}-full.png",
-    speaking_style: "casual"
-  )
+  %w[male female].each do |appearance_type|
+    sd_path = "companions/#{image_prefix}-#{appearance_type}-sd.png"
+    full_path = "companions/#{image_prefix}-#{appearance_type}-full.png"
+    icon_path = "companions/#{image_prefix}-#{appearance_type}-icon.png"
+
+    # 表示場所によって使う画像が異なるため、3種類そろった場合だけ登録する
+    next unless [ sd_path, full_path, icon_path ].all? { |path|
+      Rails.root.join("app/assets/images", path).file?
+}
+
+    companion = Companion.find_or_initialize_by(
+      personality_type: personality_type,
+      appearance_type: appearance_type
+    )
+
+    companion.update!(
+      sd_image_path: sd_path,
+      full_image_path: full_path,
+      speaking_style: speaking_style
+    )
+  end
 end
 
 # タイプごとの独り言をYAMLファイルから読み込む
