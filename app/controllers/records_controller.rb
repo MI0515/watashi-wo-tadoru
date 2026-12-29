@@ -20,6 +20,7 @@ class RecordsController < ApplicationController
                           .includes(:emotions, companion: :personality_type)
                           .find(params[:id])
     @companion = @record.companion
+    @messages = @record.reflection_messages.order(:position)
   end
 
   def destroy
