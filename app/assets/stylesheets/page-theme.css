@@ -35,7 +35,7 @@
   flex-direction: column;
   min-height: 100svh;
   overflow: clip;
-  background: #66585a url("home-winter-v2.webp") center / cover no-repeat;
+  background: #66585a;
   font-weight: 400;
 }
 .wt-page-theme--signed-in :is(.summary-fields, .detail-content, .settings-block, .record-item, .composer) {
@@ -43,6 +43,17 @@
   border-radius: 15px;
   background: #fffffff5;
 }
+
+/* ページの高さや履歴の開閉で背景が拡大されないよう、画面サイズを基準にする。 */
+.wt-page-theme--signed-in::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("home-winter-v2.webp") center / cover no-repeat;
+}
+
 :is(#watashi-dialogue-response-states, #watashi-buddy-selection-v2).wt-page-theme--signed-in :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="hidden"]), select, textarea) {
   border-color: #c6c8dd;
   background-color: #ffffffef;
@@ -52,7 +63,6 @@
 .wt-page-theme--signed-in .muted { color: var(--wt-sub); }
 .wt-page-theme--signed-in .delete-dialog { background: #fff; }
 .wt-page-theme--signed-in .feeling-tags li { background: #efeff8; border-color: #d9d6e8; color: #52607e; }
-#watashi-buddy-selection-v2.wt-page-theme--signed-in { background-image: url("home-winter-v2.webp"); }
 
 .wt-page-theme :is(button, input, select, textarea) { font-family: inherit; }
 .wt-page-theme :is(h1, h2, h3, .hello) {
