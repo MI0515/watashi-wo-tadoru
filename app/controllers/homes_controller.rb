@@ -13,6 +13,8 @@ class HomesController < ApplicationController
     if current_user.nickname.present?
       @display_name = "#{current_user.nickname}#{current_user.honorific}"
     end
+
+    load_reflection_resume
   end
 
   def complete_guide
@@ -27,6 +29,24 @@ class HomesController < ApplicationController
   end
 
   private
+
+  def load_reflection_resume
+    return if current_user.demo?
+
+    reflection = current_user.reflections.in_progress
+                             .includes(companion: :personality_type)
+                             .order(updated_at: :desc, id: :desc)
+                             .first
+    return unless reflection
+
+    @reflection_resume = ReflectionResume.new(reflection)
+    @reflection_resume_path =
+      if @reflection_resume.summary?
+        reflection_summary_path(reflection)
+      else
+        reflection_path(reflection)
+      end
+  end
 
   def redirect_to_pending_onboarding
     next_path = pending_onboarding_path_for(current_user)
