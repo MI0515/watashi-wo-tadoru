@@ -1,0 +1,25 @@
+<% reflection = resume.reflection %>
+<% companion = reflection.companion %>
+<% appearance_labels = { "male" => "男の子", "female" => "女の子", "animal" => "動物" } %>
+
+<section class="reflection-resume" aria-labelledby="reflection-resume-title">
+  <h2 id="reflection-resume-title" class="resume-heading">途中の振り返り</h2>
+
+  <p class="resume-updated">
+    最後の更新：
+    <%= tag.time reflection.updated_at.in_time_zone("Tokyo").strftime("%Y年%-m月%-d日 %H:%M"),
+                 datetime: reflection.updated_at.iso8601 %>
+  </p>
+
+  <p class="resume-label">最初に話したこと</p>
+  <p class="resume-initial"><%= truncate(reflection.initial_text, length: 80) %></p>
+
+  <p class="resume-companion">
+    このときのミツメイト：
+    <%= companion.personality_type.code %>・<%= appearance_labels.fetch(companion.appearance_type) %>
+  </p>
+
+  <div class="actions">
+    <%= link_to resume.button_label, resume_path, class: "primary" %>
+  </div>
+</section>

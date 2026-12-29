@@ -308,3 +308,46 @@
     display: block;
   }
 }
+
+#watashi-dialogue-response-states[data-screen="home"] .reflection-resume {
+  margin-top: 26px;
+  padding: 18px;
+  border: 1px solid #c5cad9;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 52%);
+}
+
+#watashi-dialogue-response-states[data-screen="home"] .resume-heading {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+#watashi-dialogue-response-states[data-screen="home"] .resume-updated {
+  margin: 0 0 16px;
+  color: var(--wt-sub);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#watashi-dialogue-response-states[data-screen="home"] .resume-label {
+  margin: 0 0 5px;
+  color: var(--wt-sub);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#watashi-dialogue-response-states[data-screen="home"] .resume-initial {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+#watashi-dialogue-response-states[data-screen="home"] .resume-companion {
+  margin: 0 0 16px;
+  color: var(--wt-sub);
+  font-size: 12px;
+  line-height: 1.9;
+}

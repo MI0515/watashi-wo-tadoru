@@ -57,6 +57,12 @@
           </div>
         <% end %>
       </div>
+
+      <% if @reflection_resume %>
+        <%= render "reflection_resume",
+                   resume: @reflection_resume,
+                   resume_path: @reflection_resume_path %>
+      <% end %>
     </section>
   </div>
 
