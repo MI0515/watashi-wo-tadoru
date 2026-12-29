@@ -1,0 +1,42 @@
+<details class="record-dialogue">
+  <summary>当時の対話を見る</summary>
+
+  <div class="record-dialogue-content">
+    <ol class="record-dialogue-messages" aria-label="当時の対話履歴">
+      <%# 最初の入力は発言テーブルとは別に保存しているため、先頭へ表示する %>
+      <li class="record-dialogue-message is-user">
+        <div class="record-dialogue-body">
+          <p class="record-dialogue-speaker">あなた（最初の入力）</p>
+          <p class="record-dialogue-bubble"><%= record.initial_text %></p>
+          <%= tag.time record.created_at.in_time_zone("Tokyo").strftime("%Y/%-m/%-d %H:%M"),
+                       datetime: record.created_at.iso8601,
+                       class: "record-dialogue-time" %>
+        </div>
+      </li>
+
+      <% messages.each do |message| %>
+        <li class="record-dialogue-message is-<%= message.role %>">
+          <% if message.assistant? %>
+            <%= image_tag companion.icon_image_path,
+                          alt: "",
+                          class: "record-dialogue-avatar" %>
+          <% end %>
+
+          <div class="record-dialogue-body">
+            <p class="record-dialogue-speaker"><%= message.user? ? "あなた" : "ミツメイト" %></p>
+            <p class="record-dialogue-bubble"><%= message.content %></p>
+            <%= tag.time message.created_at.in_time_zone("Tokyo").strftime("%Y/%-m/%-d %H:%M"),
+                         datetime: message.created_at.iso8601,
+                         class: "record-dialogue-time" %>
+          </div>
+        </li>
+      <% end %>
+    </ol>
+
+    <% if messages.empty? %>
+      <p class="muted record-dialogue-empty">
+        この記録には、最初の入力以降の対話履歴が保存されていません。
+      </p>
+    <% end %>
+  </div>
+</details>

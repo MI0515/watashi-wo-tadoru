@@ -39,6 +39,11 @@
         <% end %>
       </div>
 
+      <%= render "records/dialogue_history",
+                 record: @record,
+                 companion: @companion,
+                 messages: @messages %>
+
       <% appearance_labels = {
         "male" => "男の子",
         "female" => "女の子",
